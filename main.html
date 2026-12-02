@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>VR tour 360</title>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="target-densitydpi=device-dpi, width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, minimal-ui"
+    />
+    <style>
+      @-ms-viewport {
+        width: device-width;
+      }
+
+      .dropdown-container {
+        display: none;
+      }
+
+      .active {
+        background-color: rgba(5, 245, 169, 0.3);
+      }
+    </style>
+    <link rel="stylesheet" href="vendor/reset.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+  </head>
+
+  <body class="multiple-scenes">
+    <div id="pano"></div>
+
+    <div id="sceneList">
+      <ul class="scenes">
+        <a class="dropdown-btn">
+          Halaman Depan
+          <i class="fa fa-caret-down"></i>
+        </a>
+        <div class="dropdown-container">
+          <a href="javascript:void(0)" class="scene" data-id="0-depan-">
+            <li class="text">Depan</li>
+          </a>
+          <a href="javascript:void(0)" class="scene" data-id="0-view-kanan">
+            <li class="text">Barat</li>
+          </a>
+          <a
+            href="javascript:void(0)"
+            class="scene"
+            data-id="2-teaching-factory-kiri"
+          >
+            <li class="text">Teaching Factory (Barat)</li>
+          </a>
+        </div>
+        <a class="dropdown-btn">
+          Halaman Barat
+          <i class="fa fa-caret-down"></i>
+        </a>
+        <div class="dropdown-container">
+          <a href="javascript:void(0)" class="scene" data-id="1-halaman-kanan">
+            <li class="text">Gerbang Barat</li>
+          </a>
+          <a
+            href="javascript:void(0)"
+            class="scene"
+            data-id="3-teaching-factory-kanan"
+          >
+            <li class="text">Teaching Factory(Timur)</li>
+          </a>
+          <a
+            href="javascript:void(0)"
+            class="scene"
+            data-id="0-ruang-kepala-sekolah"
+          >
+            <li class="text">Ruang Kepala Sekolah</li>
+          </a>
+          <!-- <a class="dropdown-btn">
+          Halaman Barat
+          <i class="fa fa-caret-down"></i>
+        </a>
+        <div class="dropdown-container">
+          
+        </div> -->
+          <a href="javascript:void(0)" class="scene" data-id="0-uks">
+            <li class="text">UKS</li>
+          </a>
+          <a
+            href="javascript:void(0)"
+            class="scene"
+            data-id="0-halaman-barat25"
+          >
+            <li class="text">Halaman Barat(2/6)</li>
+          </a>
+          <a href="javascript:void(0)" class="scene" data-id="1-kelas-tm-kiri">
+            <li class="text">Teknik Mekatronika(Utara)</li>
+          </a>
+          <a href="javascript:void(0)" class="scene" data-id="2-kelas-tm-kanan">
+            <li class="text">Teknik Mekatronika(Selatan)</li>
+          </a>
+          <a
+            href="javascript:void(0)"
+            class="scene"
+            data-id="0-halaman-barat-36"
+          >
+            <li class="text">Halaman Barat (3/6)</li>
+          </a>
+          <a href="javascript:void(0)" class="scene" data-id="0-ruang-tu">
+            <li class="text">Ruang Tata Usaha</li>
+          </a>
+          <a
+            href="javascript:void(0)"
+            class="scene"
+            data-id="0-ruang-pembayaran"
+          >
+            <li class="text">Ruang Administrasi</li>
+          </a>
+          <a
+            href="javascript:void(0)"
+            class="scene"
+            data-id="1-halaman-barat35"
+          >
+            <li class="text">Halaman Barat(4/6)</li>
+          </a>
+          <a href="javascript:void(0)" class="scene" data-id="2-ruang-guru">
+            <li class="text">Ruang Guru</li>
+          </a>
+          <a
+            href="javascript:void(0)"
+            class="scene"
+            data-id="3-halaman-barat45"
+          >
+            <li class="text">Halaman Barat(5/6)</li>
+          </a>
+          <a
+            href="javascript:void(0)"
+            class="scene"
+            data-id="5-halaman-barat55"
+          >
+            <li class="text">Halaman Barat(6/6)</li>
+          </a>
+          <a href="javascript:void(0)" class="scene" data-id="4-jeneng-keri-ae">
+            <li class="text">Tangga Selatan(1/2)</li>
+          </a>
+          <a href="javascript:void(0)" class="scene" data-id="6-gaero-jeneng-e">
+            <li class="text">Tangga Selatan(2/2)</li>
+          </a>
+          <a href="javascript:void(0)" class="scene" data-id="9-toilet">
+            <li class="text">Toilet</li>
+          </a>
+          <a class="dropdown-btn" style="height: 25px; line-height: 25px">
+            Lantai 2
+            <i class="fa fa-caret-down"></i>
+          </a>
+          <div class="dropdown-container">
+            <a
+              href="javascript:void(0)"
+              class="scene"
+              data-id="0-lantai-2-timur-12"
+            >
+              <li class="text">Tangga Timur</li>
+            </a>
+            <a
+              href="javascript:void(0)"
+              class="scene"
+              data-id="4-lantai-2---jalur-kanan"
+            >
+              <li class="text">Lantai 2 - Jalur Kanan</li>
+            </a>
+            <a href="javascript:void(0)" class="scene" data-id="0-ruang-bk">
+              <li class="text">Ruang BK</li>
+            </a>
+            <a href="javascript:void(0)" class="scene" data-id="1-lantai-2-12">
+              <li class="text">Lantai 2 (1/2)</li>
+            </a>
+            <a href="javascript:void(0)" class="scene" data-id="3-lantai-2-22">
+              <li class="text">Lantai 2 (2/2)</li>
+            </a>
+            <a
+              href="javascript:void(0)"
+              class="scene"
+              data-id="6-lantai-2---jalur-kiri"
+            >
+              <li class="text">Lantai 2 - Jalur Kiri</li>
+            </a>
+            <a
+              href="javascript:void(0)"
+              class="scene"
+              data-id="2-middle-of-lantai-2"
+            >
+              <li class="text">Lantai 2(Tengah)</li>
+            </a>
+
+            <a
+              href="javascript:void(0)"
+              class="scene"
+              data-id="7-main-lantai-2"
+            >
+              <li class="text">Main Lantai 2</li>
+            </a>
+
+            <a
+              href="javascript:void(0)"
+              class="scene"
+              data-id="5-lantai-2---pojokan"
+            >
+              <li class="text">Lantai 2 - Corner</li>
+            </a>
+            <a
+              href="javascript:void(0)"
+              class="scene"
+              data-id="8-perpustakaan-12"
+            >
+              <li class="text">Perpustakaan (1/2)</li>
+            </a>
+
+            <a
+              href="javascript:void(0)"
+              class="scene"
+              data-id="9-perpustakaan-22"
+            >
+              <li class="text">Perpustakaan (2/2)</li>
+            </a>
+
+            <a href="javascript:void(0)" class="scene" data-id="10-lab-bahasa">
+              <li class="text">Lab Bahasa</li>
+            </a>
+          </div>
+          <a class="dropdown-btn" style="height: 25px; line-height: 25px">
+            Lantai 3
+            <i class="fa fa-caret-down"></i>
+          </a>
+          <div class="dropdown-container">
+            <a href="javascript:void(0)" class="scene" data-id="11-lantai-3-12">
+              <li class="text">Lantai 3 (1/2)</li>
+            </a>
+
+            <a href="javascript:void(0)" class="scene" data-id="12-lantai-3-22">
+              <li class="text">Lantai 3 (2/2)</li>
+            </a>
+
+            <a
+              href="javascript:void(0)"
+              class="scene"
+              data-id="13-jalur-lantai-3"
+            >
+              <li class="text">Jalur Lantai 3</li>
+            </a>
+
+            <a
+              href="javascript:void(0)"
+              class="scene"
+              data-id="14-main-lantai-3"
+            >
+              <li class="text">Main Lantai 3</li>
+            </a>
+
+            <a
+              href="javascript:void(0)"
+              class="scene"
+              data-id="15-middle-lantai-3"
+            >
+              <li class="text">Middle Lantai 3</li>
+            </a>
+          </div>
+        </div>
+        <a class="dropdown-btn">
+          Halaman Timur
+          <i class="fa fa-caret-down"></i>
+        </a>
+        <div class="dropdown-container">
+          <a
+            href="javascript:void(0)"
+            class="scene"
+            data-id="1-halaman-depan-1"
+          >
+            <li class="text">Gerbang Timur</li>
+          </a>
+          <a href="javascript:void(0)" class="scene" data-id="2-karawitan">
+            <li class="text">Karawitan</li>
+          </a>
+          <a
+            href="javascript:void(0)"
+            class="scene"
+            data-id="0-jalan-samping-kanan12-"
+          >
+            <li class="text">Jalur Samping(1/2)</li>
+          </a>
+          <a
+            href="javascript:void(0)"
+            class="scene"
+            data-id="1-jalan-samping-kanan22"
+          >
+            <li class="text">Jalur Samping(2/2)</li>
+          </a>
+          <a
+            href="javascript:void(0)"
+            class="scene"
+            data-id="3-lapangan-tengah"
+          >
+            <li class="text">Lapangan Tengah</li>
+          </a>
+          <a href="javascript:void(0)" class="scene" data-id="14-masjid">
+            <li class="text">Masjid</li>
+          </a>
+          <a class="dropdown-btn" style="height: 25px; line-height: 25px">
+            Lantai 2
+            <i class="fa fa-caret-down"></i>
+          </a>
+          <div class="dropdown-container">
+            <a href="javascript:void(0)" class="scene" data-id="4-tangga-14">
+              <li class="text">Tangga (1/4)</li>
+            </a>
+
+            <a href="javascript:void(0)" class="scene" data-id="5-tangga-24">
+              <li class="text">Tangga (2/4)</li>
+            </a>
+
+            <a href="javascript:void(0)" class="scene" data-id="6-tangga-34">
+              <li class="text">Tangga (3/4)</li>
+            </a>
+
+            <a href="javascript:void(0)" class="scene" data-id="7-lantai-2">
+              <li class="text">Lantai 2</li>
+            </a>
+
+            <a href="javascript:void(0)" class="scene" data-id="8-kelas-">
+              <li class="text">Kelas</li>
+            </a>
+
+            <a href="javascript:void(0)" class="scene" data-id="9-tangga-44">
+              <li class="text">Tangga (4/4)</li>
+            </a>
+          </div>
+          <a class="dropdown-btn" style="height: 25px; line-height: 25px">
+            Lantai 3
+            <i class="fa fa-caret-down"></i>
+          </a>
+          <div class="dropdown-container">
+            <a href="javascript:void(0)" class="scene" data-id="10-lantai-3">
+              <li class="text">Lantai 3</li>
+            </a>
+
+            <a href="javascript:void(0)" class="scene" data-id="11-lantai-31">
+              <li class="text">Lantai 3.1</li>
+            </a>
+
+            <a href="javascript:void(0)" class="scene" data-id="12-lantai-32">
+              <li class="text">Lantai 3.2</li>
+            </a>
+
+            <a href="javascript:void(0)" class="scene" data-id="13-ruang-radio">
+              <li class="text">Ruang Radio</li>
+            </a>
+          </div>
+        </div>
+      </ul>
+    </div>
+
+    <div id="titleBar">
+      <h1 class="sceneName"></h1>
+    </div>
+
+    <a href="javascript:void(0)" id="autorotateToggle">
+      <img class="icon off" src="img/play.png" />
+      <img class="icon on" src="img/pause.png" />
+    </a>
+
+    <a href="javascript:void(0)" id="fullscreenToggle">
+      <img class="icon off" src="img/fullscreen.png" />
+      <img class="icon on" src="img/windowed.png" />
+    </a>
+
+    <a href="javascript:void(0)" id="sceneListToggle">
+      <img class="icon off" src="img/expand.png" />
+      <img class="icon on" src="img/collapse.png" />
+    </a>
+
+    <a
+      href="javascript:void(0)"
+      id="viewUp"
+      class="viewControlButton viewControlButton-1"
+    >
+      <img class="icon" src="img/up.png" />
+    </a>
+    <a
+      href="javascript:void(0)"
+      id="viewDown"
+      class="viewControlButton viewControlButton-2"
+    >
+      <img class="icon" src="img/down.png" />
+    </a>
+    <a
+      href="javascript:void(0)"
+      id="viewLeft"
+      class="viewControlButton viewControlButton-3"
+    >
+      <img class="icon" src="img/left.png" />
+    </a>
+    <a
+      href="javascript:void(0)"
+      id="viewRight"
+      class="viewControlButton viewControlButton-4"
+    >
+      <img class="icon" src="img/right.png" />
+    </a>
+    <a
+      href="javascript:void(0)"
+      id="viewIn"
+      class="viewControlButton viewControlButton-5"
+    >
+      <img class="icon" src="img/plus.png" />
+    </a>
+    <a
+      href="javascript:void(0)"
+      id="viewOut"
+      class="viewControlButton viewControlButton-6"
+    >
+      <img class="icon" src="img/minus.png" />
+    </a>
+
+    <script src="vendor/screenfull.min.js"></script>
+    <script src="vendor/bowser.min.js"></script>
+    <script src="vendor/marzipano.js"></script>
+
+    <script src="data.js"></script>
+    <script src="index.js"></script>
+  </body>
+  <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    const musik = new Audio("video/mars.mp3");
+    musik.play();
+    const audio = document.getElementById("audio");
+    Swal.fire({
+      title: "Audio",
+      text: "Disable Audio?",
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes",
+      cancelButtonText: "No",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        musik.muted = true;
+      } else {
+        musik.muted = false;
+      }
+    });
+    // document.querySelectorAll('.dropdown-container')[0].style.display = 'block'
+    var dropdown = document.getElementsByClassName("dropdown-btn");
+    // dropdown[0].style.backgroundColor='green'
+    var i;
+
+    for (i = 0; i < dropdown.length; i++) {
+      dropdown[i].addEventListener("click", function () {
+        this.classList.toggle("active");
+        var dropdownContent = this.nextElementSibling;
+        if (dropdownContent.style.display === "block") {
+          dropdownContent.style.display = "none";
+          this.children[0].classList.replace("fa-caret-right", "fa-caret-down");
+        } else {
+          dropdownContent.style.display = "block";
+          this.children[0].classList.replace("fa-caret-down", "fa-caret-right");
+        }
+      });
+    }
+  </script>
+</html>

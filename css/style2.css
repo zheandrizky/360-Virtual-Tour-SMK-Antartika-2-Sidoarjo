@@ -1,0 +1,240 @@
+html,
+body,
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+}
+
+/* HTML5 display-role reset for older browsers */
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section {
+	display: block;
+}
+
+body {
+	line-height: 1;
+}
+
+ol,
+ul {
+	list-style: none;
+}
+
+blockquote,
+q {
+	quotes: none;
+}
+
+blockquote:before,
+blockquote:after,
+q:before,
+q:after {
+	content: '';
+	content: none;
+}
+
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+
+html,
+body {
+	width: 100%;
+	height: 100%;
+}
+
+.container-fluid {
+	background-color: rgba(0, 0, 0, .7);
+}
+
+#video {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	min-width: 100%;
+	min-height: 100%;
+	width: auto;
+	height: auto;
+	transform: translateX(-50%) translateY(-50%);
+	z-index: -1;
+}
+
+/* 
+.title {
+	font-size: 35px;
+}
+
+.desc {
+	font-size: 17px;
+
+}
+.box{
+	width: 50%;
+} */
+button{
+	width: 40px;
+	height: 40px;
+	position: absolute;
+	margin-top: 5px;
+	z-index: 5;
+	border: none;
+	background-color:rgba(255, 255, 255,0);
+	color: white;
+}
+@media (max-width: 4000px) {
+	.title {
+		font-size: 50px;
+	}
+	
+	.desc {
+		font-size: 25px;
+	
+	}
+	.box{
+		width: 70%;
+	}
+	.btn{
+		width: 200px;
+		font-size:20px;
+	}
+}
+@media (max-width: 1399.98px) {
+	.title {
+		font-size: 40px;
+	}
+	
+	.desc {
+		font-size: 20px;
+	
+	}
+	.box{
+		width: 70%;
+	}
+	.btn{
+		width: 200px;
+		font-size: 18px;
+	}
+}
+@media (max-width: 991.98px) {
+	.title {
+		font-size: 28px;
+	}
+	
+	.desc {
+		font-size: 16px;
+	
+	}
+	.box{
+		width: 75%;
+	}
+	.btn{
+		width: 100px;
+		font-size: 15px;
+	}
+ }
+@media (max-width: 575.98px){
+	.title {
+		font-size: 20px;
+	}
+	.desc {
+		font-size: 12px;
+	}
+	.box{
+		width: 100%;
+	}
+	.btn{
+		font-size: 11px;
+	}
+}
